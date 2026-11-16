@@ -10,6 +10,7 @@ services:
       - HOST=0.0.0.0
       - PORT=8080
       - QDRANT_URL=http://qdrant:6333
+      - QDRANT_INFERENCE_BACKEND=fastembed
       - REDIS_URL=redis://redis:6379/0
       - MCP_ACCESS_MODE=${MCP_ACCESS_MODE:-open}
       - MCP_PATH_TOKEN=${MCP_PATH_TOKEN:-}

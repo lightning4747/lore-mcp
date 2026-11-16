@@ -18,7 +18,7 @@ COPY --from=uv-bin /uv /uvx /bin/
 # Install server production dependencies first for layer caching
 COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --no-install-project --extra server
+    uv sync --frozen --no-dev --no-install-project --extra server --extra ingest
 
 # Copy application source code and series configurations
 COPY src/ ./src/
@@ -30,9 +30,9 @@ ARG INGEST_VERSION=1
 ENV APP_VERSION=${APP_VERSION} \
     INGEST_VERSION=${INGEST_VERSION}
 
-# Re-sync to install the lore-mcp package itself with server extra
+# Re-sync to install the lore-mcp package itself with server and ingest extras
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --extra server
+    uv sync --frozen --no-dev --extra server --extra ingest
 
 
 # Stage 2: Ingestion builder (Task 16.2 - includes ingest extra with FastEmbed & scrapers)
