@@ -17,4 +17,5 @@ def create_async_qdrant_client(settings: QdrantSettings) -> AsyncQdrantClient:
         url=settings.url,
         api_key=api_key_str,
         timeout=settings.timeout,
+        cloud_inference=(settings.inference_backend == "cloud"),
     )

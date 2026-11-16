@@ -242,3 +242,20 @@ def test_create_async_qdrant_client() -> None:
     settings = QdrantSettings(url=":memory:")
     client = create_async_qdrant_client(settings)
     assert isinstance(client, AsyncQdrantClient)
+
+
+@pytest.mark.unit
+def test_create_async_qdrant_client_cloud_inference() -> None:
+    cloud_settings = QdrantSettings(
+        url="http://localhost:6333",
+        inference_backend="cloud",
+    )
+    client = create_async_qdrant_client(cloud_settings)
+    assert client.cloud_inference is True
+
+    fastembed_settings = QdrantSettings(
+        url="http://localhost:6333",
+        inference_backend="fastembed",
+    )
+    client_fastembed = create_async_qdrant_client(fastembed_settings)
+    assert client_fastembed.cloud_inference is False
