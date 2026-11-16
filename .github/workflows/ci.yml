@@ -95,6 +95,7 @@ jobs:
       - name: Run Integration Tests
         env:
           QDRANT_URL: http://localhost:6333
+          QDRANT_INFERENCE_BACKEND: fastembed
           REDIS_URL: redis://localhost:6379
           TAVILY_API_KEY: ""
         run: uv run pytest -m "integration and not live"
@@ -102,6 +103,7 @@ jobs:
       - name: Ingest Fixture Corpus into Qdrant Service
         env:
           QDRANT_URL: http://localhost:6333
+          QDRANT_INFERENCE_BACKEND: fastembed
           REDIS_URL: redis://localhost:6379
           TAVILY_API_KEY: ""
         run: uv run python scripts/ingest_loki_corpus.py
@@ -109,6 +111,7 @@ jobs:
       - name: Run Fixture-Corpus Evaluation Gate
         env:
           QDRANT_URL: http://localhost:6333
+          QDRANT_INFERENCE_BACKEND: fastembed
           REDIS_URL: redis://localhost:6379
           TAVILY_API_KEY: ""
         run: uv run lore eval run --config eval/config.yaml
