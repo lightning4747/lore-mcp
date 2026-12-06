@@ -101,5 +101,3 @@ Source material passes through a structured normalization pipeline before vector
 4. **Vector Indexing:** Generates dense embeddings alongside sparse BM25 indices inside Qdrant Cloud.
 
 ---
-
-# Project is still under construction
